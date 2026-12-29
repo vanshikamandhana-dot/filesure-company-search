@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search Indian companies by current name, old name or company number.">
+  <title>Company Search — FileSure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FileSure company search home">
+      <span class="brand-mark">F</span>
+      <span>FileSure</span>
+    </a>
+    <span class="topbar-label">Company records</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="eyebrow">Official company records</p>
+          <h1>Find the company<br><span>you’re looking for.</span></h1>
+          <p class="hero-subtitle">Search by current name, old name or company number. We’ll handle spelling mistakes and variations.</p>
+        </div>
+        <aside class="record-overview" aria-label="Dataset overview">
+          <div class="overview-top">
+            <span class="overview-dot"></span>
+            <span>Dataset overview</span>
+          </div>
+          <div class="overview-number">600</div>
+          <p>Company records available</p>
+          <div class="overview-stats">
+            <div><strong>10</strong><span>States</span></div>
+            <div><strong>4</strong><span>Status types</span></div>
+            <div><strong>90</strong><span>Old names</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-panel-heading">
+          <div>
+            <span class="panel-kicker">Company lookup</span>
+            <h2>Search the register</h2>
+          </div>
+          <span class="live-badge"><span></span> Local dataset</span>
+        </div>
+        <form id="search-form" role="search">
+          <label for="search-input">Company name or number</label>
+          <div class="search-row">
+            <div class="input-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+              <input id="search-input" type="search" maxlength="120" autocomplete="off" placeholder="Try “Bluepeak Infra” or “U26441RJ1988PLC100137”">
+              <button id="clear-button" class="clear-button" type="button" aria-label="Clear search" hidden>×</button>
+            </div>
+            <button class="search-button" type="submit">Search</button>
+          </div>
+          <p id="search-hint" class="search-hint">Names, old names and company numbers are all searched.</p>
+        </form>
+
+        <div class="filters">
+          <div class="filter-field">
+            <label for="state-filter">State</label>
+            <select id="state-filter"><option value="">All states</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="status-filter">Status</label>
+            <select id="status-filter"><option value="">All statuses</option></select>
+          </div>
+          <button id="reset-filters" class="reset-button" type="button">Reset all</button>
+        </div>
+        <div class="directory-link-row">
+          <span>Want to scan the register?</span>
+          <button id="browse-all" type="button">Browse All Companies <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="results-section" class="results-section" aria-live="polite">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        </div>
+        <h2>What would you like to find?</h2>
+        <p>Start with a company name, previous name or company number.</p>
+        <div class="examples">
+          <button type="button" data-example="Bluepeak Infra">Bluepeak Infra</button>
+          <button type="button" data-example="Everline Foods">Old name: Everline Foods</button>
+          <button type="button" data-example="U26441RJ1988PLC100137">Company number</button>
+        </div>
+      </div>
+
+      <div id="no-results" class="no-results" hidden>
+        <div class="no-results-icon">?</div>
+        <h2 id="no-results-title">No companies found</h2>
+        <p id="no-results-copy">Try a shorter name, check the spelling, or remove a filter.</p>
+        <div class="suggestions">
+          <span>Try:</span>
+          <button type="button" id="shorten-query">Use a shorter search</button>
+          <button type="button" id="clear-filters">Clear filters</button>
+        </div>
+      </div>
+
+      <div id="results-content" hidden>
+        <div class="results-heading">
+          <div>
+            <p id="result-count" class="result-count"></p>
+            <h2 id="result-title">Search results</h2>
+          </div>
+          <div id="active-filter-label" class="active-filter-label"></div>
+        </div>
+        <div id="result-list" class="result-list"></div>
+        <div id="directory-pagination" class="directory-pagination" hidden>
+          <button id="previous-page" type="button">← Previous</button>
+          <span id="page-label"></span>
+          <button id="next-page" type="button">Next →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>FileSure company search</span>
+    <span>Made for fast, confident record lookup</span>
+  </footer>
+
+  <script src="./search.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
